@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Document Details{% endblock %}
+{% block content %}
+<h2>Document Details</h2>
+<ul class="list-group mb-3">
+    <li class="list-group-item"><strong>Project:</strong> {{ object.project.name }}</li>
+    <li class="list-group-item"><strong>Claim:</strong> {% if object.claim %}{{ object.claim.reference_number }}{% else %}-{% endif %}</li>
+    <li class="list-group-item"><strong>Type:</strong> {{ object.document_type }}</li>
+    <li class="list-group-item"><strong>Uploaded By:</strong> {{ object.uploaded_by.username }}</li>
+    <li class="list-group-item"><strong>Uploaded At:</strong> {{ object.uploaded_at }}</li>
+    <li class="list-group-item"><strong>File:</strong> <a href="{{ object.file.url }}" target="_blank">Download</a></li>
+</ul>
+<a href="{% url 'document-delete' object.pk %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'document-list' %}" class="btn btn-secondary">Back to List</a>
+{% endblock %}

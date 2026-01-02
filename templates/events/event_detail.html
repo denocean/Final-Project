@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Event Details{% endblock %}
+{% block content %}
+<h2>{{ object.title }}</h2>
+<ul class="list-group mb-3">
+    <li class="list-group-item"><strong>Project:</strong> {{ object.project.name }}</li>
+    <li class="list-group-item"><strong>Date Occurred:</strong> {{ object.date_occurred }}</li>
+    <li class="list-group-item"><strong>Delay Days:</strong> {{ object.delay_days }}</li>
+    <li class="list-group-item"><strong>Responsible Party:</strong> {{ object.responsible_party }}</li>
+    <li class="list-group-item"><strong>Description:</strong> {{ object.description }}</li>
+</ul>
+<a href="{% url 'event-update' object.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'event-delete' object.pk %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'event-list' %}" class="btn btn-secondary">Back to List</a>
+{% endblock %}

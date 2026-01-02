@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Claim Details{% endblock %}
+{% block content %}
+<h2>Claim Details</h2>
+<ul class="list-group mb-3">
+    <li class="list-group-item"><strong>Reference Number:</strong> {{ object.reference_number }}</li>
+    <li class="list-group-item"><strong>Project:</strong> {{ object.project.name }}</li>
+    <li class="list-group-item"><strong>Status:</strong> {{ object.status }}</li>
+    <li class="list-group-item"><strong>Claimed Cost:</strong> {{ object.claimed_cost }}</li>
+    <li class="list-group-item"><strong>Claimed Time (days):</strong> {{ object.claimed_time_days }}</li>
+    <li class="list-group-item"><strong>Events:</strong> {% for event in object.events.all %}{{ event.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</li>
+    <li class="list-group-item"><strong>Variations:</strong> {% for variation in object.variations.all %}{{ variation.description|truncatechars:20 }}{% if not forloop.last %}, {% endif %}{% endfor %}</li>
+</ul>
+<a href="{% url 'claim-update' object.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'claim-delete' object.pk %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'claim-list' %}" class="btn btn-secondary">Back to List</a>
+{% endblock %}

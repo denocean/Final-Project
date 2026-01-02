@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Variations{% endblock %}
+{% block content %}
+<h2>Variations</h2>
+<a href="{% url 'variation-create' %}" class="btn btn-primary mb-2">Create Variation</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Project</th>
+            <th>Description</th>
+            <th>Cost Impact</th>
+            <th>Time Impact (days)</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for variation in variations %}
+        <tr>
+            <td>{{ variation.project.name }}</td>
+            <td><a href="{% url 'variation-detail' variation.pk %}">{{ variation.description|truncatechars:40 }}</a></td>
+            <td>{{ variation.cost_impact }}</td>
+            <td>{{ variation.time_impact_days }}</td>
+            <td>{{ variation.status }}</td>
+            <td>
+                <a href="{% url 'variation-update' variation.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{% url 'variation-delete' variation.pk %}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No variations found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

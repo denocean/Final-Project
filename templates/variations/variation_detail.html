@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Variation Details{% endblock %}
+{% block content %}
+<h2>Variation Details</h2>
+<ul class="list-group mb-3">
+    <li class="list-group-item"><strong>Project:</strong> {{ object.project.name }}</li>
+    <li class="list-group-item"><strong>Description:</strong> {{ object.description }}</li>
+    <li class="list-group-item"><strong>Cost Impact:</strong> {{ object.cost_impact }}</li>
+    <li class="list-group-item"><strong>Time Impact (days):</strong> {{ object.time_impact_days }}</li>
+    <li class="list-group-item"><strong>Status:</strong> {{ object.status }}</li>
+</ul>
+<a href="{% url 'variation-update' object.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'variation-delete' object.pk %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'variation-list' %}" class="btn btn-secondary">Back to List</a>
+{% endblock %}

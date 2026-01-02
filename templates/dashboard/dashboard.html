@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Active Projects</h5>
+                <p class="card-text display-6">{{ active_projects_count }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Approved Claims</h5>
+                <p class="card-text display-6">{{ approved_claims }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Pending Claims</h5>
+                <p class="card-text display-6">{{ pending_claims }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+<h3>Delay Days per Project</h3>
+<table class="table table-bordered">
+    <thead><tr><th>Project</th><th>Delay Days</th></tr></thead>
+    <tbody>
+        {% for name, delay in delay_days_per_project.items %}
+        <tr><td>{{ name }}</td><td>{{ delay }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<h3>Claims by Status</h3>
+<canvas id="claimsChart" width="400" height="200"></canvas>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('claimsChart').getContext('2d');
+    const data = {
+        labels: [{% for item in claims_by_status %}'{{ item.status }}',{% endfor %}],
+        datasets: [{
+            label: 'Claims',
+            data: [{% for item in claims_by_status %}{{ item.count }},{% endfor %}],
+            backgroundColor: ['#0d6efd', '#ffc107', '#0dcaf0', '#dc3545'],
+        }]
+    };
+    new Chart(ctx, {
+        type: 'bar',
+        data: data,
+        options: {
+            responsive: true,
+            plugins: {legend: {display: false}}
+        }
+    });
+</script>
+{% endblock %}

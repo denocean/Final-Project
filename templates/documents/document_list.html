@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Documents{% endblock %}
+{% block content %}
+<h2>Documents</h2>
+<a href="{% url 'document-upload' %}" class="btn btn-primary mb-2">Upload Document</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Project</th>
+            <th>Claim</th>
+            <th>Type</th>
+            <th>Uploaded By</th>
+            <th>Uploaded At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for document in documents %}
+        <tr>
+            <td>{{ document.project.name }}</td>
+            <td>{% if document.claim %}{{ document.claim.reference_number }}{% else %}-{% endif %}</td>
+            <td>{{ document.document_type }}</td>
+            <td>{{ document.uploaded_by.username }}</td>
+            <td>{{ document.uploaded_at }}</td>
+            <td>
+                <a href="{% url 'document-detail' document.pk %}" class="btn btn-sm btn-info">View</a>
+                <a href="{% url 'document-delete' document.pk %}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No documents found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

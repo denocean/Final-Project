@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Project Details{% endblock %}
+{% block content %}
+<h2>{{ object.name }}</h2>
+<ul class="list-group mb-3">
+    <li class="list-group-item"><strong>Employer:</strong> {{ object.employer }}</li>
+    <li class="list-group-item"><strong>Contract Type:</strong> {{ object.contract_type }}</li>
+    <li class="list-group-item"><strong>Start Date:</strong> {{ object.start_date }}</li>
+    <li class="list-group-item"><strong>End Date:</strong> {{ object.end_date }}</li>
+    <li class="list-group-item"><strong>Budget:</strong> {{ object.budget }}</li>
+    <li class="list-group-item"><strong>Total Delay Days:</strong> {{ object.total_delay_days }}</li>
+</ul>
+<a href="{% url 'project-update' object.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'project-delete' object.pk %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'project-list' %}" class="btn btn-secondary">Back to List</a>
+{% endblock %}

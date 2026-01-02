@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<h2>Events</h2>
+<a href="{% url 'event-create' %}" class="btn btn-primary mb-2">Create Event</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Project</th>
+            <th>Date Occurred</th>
+            <th>Delay Days</th>
+            <th>Responsible Party</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for event in events %}
+        <tr>
+            <td><a href="{% url 'event-detail' event.pk %}">{{ event.title }}</a></td>
+            <td>{{ event.project.name }}</td>
+            <td>{{ event.date_occurred }}</td>
+            <td>{{ event.delay_days }}</td>
+            <td>{{ event.responsible_party }}</td>
+            <td>
+                <a href="{% url 'event-update' event.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{% url 'event-delete' event.pk %}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No events found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
